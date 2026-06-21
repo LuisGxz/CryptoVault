@@ -1,0 +1,112 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum TradeSide {
+  BUY
+  SELL
+}
+
+enum AlertDirection {
+  ABOVE
+  BELOW
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  /// Paper-trading USD cash balance.
+  cashBalance  Float    @default(0)
+  createdAt    DateTime @default(now())
+
+  holdings      Holding[]
+  trades        Trade[]
+  alerts        Alert[]
+  watchlist     WatchlistItem[]
+  refreshTokens RefreshToken[]
+}
+
+model RefreshToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+/// Static reference data for a coin; live price lives in the market engine + Redis.
+model Coin {
+  symbol            String  @id
+  name              String
+  color             String
+  icon              String
+  category          String  @default("L1")
+  rank              Int
+  basePrice         Float
+  /// Daily volatility used by the random-walk simulator.
+  volatility        Float   @default(0.02)
+  circulatingSupply Float
+}
+
+model Holding {
+  id          String @id @default(cuid())
+  userId      String
+  coinSymbol  String
+  amount      Float
+  /// Total USD cost basis for the held amount.
+  costBasis   Float
+  user        User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, coinSymbol])
+  @@index([userId])
+}
+
+model Trade {
+  id         String    @id @default(cuid())
+  userId     String
+  coinSymbol String
+  side       TradeSide
+  amount     Float
+  price      Float
+  total      Float
+  createdAt  DateTime  @default(now())
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Alert {
+  id          String         @id @default(cuid())
+  userId      String
+  coinSymbol  String
+  direction   AlertDirection
+  targetPrice Float
+  active      Boolean        @default(true)
+  triggeredAt DateTime?
+  createdAt   DateTime       @default(now())
+  user        User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model WatchlistItem {
+  id         String   @id @default(cuid())
+  userId     String
+  coinSymbol String
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, coinSymbol])
+  @@index([userId])
+}

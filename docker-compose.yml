@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: cryptovault-pg
+    environment:
+      POSTGRES_USER: cryptovault
+      POSTGRES_PASSWORD: cryptovault
+      POSTGRES_DB: cryptovault
+    ports:
+      - "5436:5432"
+    volumes:
+      - cryptovault-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cryptovault -d cryptovault"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7
+    container_name: cryptovault-redis
+    ports:
+      - "6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  cryptovault-pgdata:

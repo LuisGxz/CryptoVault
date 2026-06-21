@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/* ── Design tokens (mockup 14-cryptovault · tokens 14) — pro-trader dark terminal ── */
+@theme {
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --color-void-950: #08090c;
+  --color-void-900: #0d0f14;
+  --color-void-800: #13161d;
+  --color-void-700: #1b1f29;
+  --color-void-600: #272c3a;
+  --color-void-400: #4a5266;
+  --color-void-300: #697288;
+  --color-void-200: #99a1b3;
+  --color-void-100: #d2d6e0;
+
+  --color-up-500: #16c784;
+  --color-up-900: #0b2a1e;
+  --color-down-500: #ea3943;
+  --color-down-900: #2e1216;
+  --color-neon-400: #5eead4;
+}
+
+@layer base {
+  html { color-scheme: dark; }
+  body {
+    background: #08090c;
+    color: #d2d6e0;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(94, 234, 212, 0.5);
+    border-radius: 8px;
+  }
+  ::selection { background: rgba(94, 234, 212, 0.25); color: #fff; }
+  * { scrollbar-width: thin; scrollbar-color: #272c3a transparent; }
+}
+
+@layer components {
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+}
+
+/* Price-change flash microinteraction. */
+@keyframes flash-up { 0% { background: rgba(22, 199, 132, 0.22) } 100% { background: transparent } }
+@keyframes flash-down { 0% { background: rgba(234, 57, 67, 0.22) } 100% { background: transparent } }
+.flash-up { animation: flash-up 0.8s ease-out; }
+.flash-down { animation: flash-down 0.8s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flash-up, .flash-down { animation: none }
+}

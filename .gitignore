@@ -1,0 +1,30 @@
+# ── Node ──
+node_modules/
+dist/
+.next/
+out/
+*.log
+npm-debug.log*
+
+# ── Env / secrets ──
+.env
+.env.local
+*.azure-secrets.local
+
+# ── Prisma ──
+# generated client lives in node_modules (ignored)
+
+# ── Playwright (from F7) ──
+test-results/
+playwright-report/
+blob-report/
+.playwright/
+
+# ── Temp / scratch ──
+.smoke/
+shots-*.mjs
+
+# ── OS / editor ──
+.DS_Store
+Thumbs.db
+*.swp
