@@ -28,3 +28,9 @@ shots-*.mjs
 .DS_Store
 Thumbs.db
 *.swp
+
+backend/node_modules/
+backend/dist/
+backend/deploy.zip
+backend/publish/
+.env

@@ -1,58 +1,37 @@
-import { WS_URL } from "./config";
-import { getAccessToken } from "./auth-tokens";
 import { useMarket } from "@/store/market";
-import type { Alert, WsMessage } from "./types";
+import type { Alert } from "./types";
+import { engine, evaluateAlerts, startEngine } from "./sim/local";
 
 type AlertEvent = Alert & { price: number };
 
-let socket: WebSocket | null = null;
-let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
-let manualClose = false;
+let unsub: (() => void) | null = null;
+let alertTimer: ReturnType<typeof setInterval> | null = null;
 const alertListeners = new Set<(a: AlertEvent) => void>();
 
-function connect() {
-  manualClose = false;
-  const token = getAccessToken();
-  const url = token ? `${WS_URL}?token=${encodeURIComponent(token)}` : WS_URL;
-  socket = new WebSocket(url);
-
-  socket.onopen = () => useMarket.getState().setConnected(true);
-  socket.onmessage = (e) => {
-    let msg: WsMessage;
-    try { msg = JSON.parse(e.data as string); } catch { return; }
-    if (msg.type === "snapshot") useMarket.getState().applySnapshot(msg.data);
-    else if (msg.type === "tick") useMarket.getState().applyTick(msg.data);
-    else if (msg.type === "alert") alertListeners.forEach((l) => l(msg.data));
-  };
-  socket.onclose = () => {
-    useMarket.getState().setConnected(false);
-    if (!manualClose) scheduleReconnect();
-  };
-  socket.onerror = () => socket?.close();
-}
-
-function scheduleReconnect() {
-  if (reconnectTimer) return;
-  reconnectTimer = setTimeout(() => { reconnectTimer = null; connect(); }, 1500);
-}
-
-/** Open the market stream (idempotent). Returns a stop function. */
+/** Static demo: drive the market store + alert evaluation from the in-browser engine. */
 export function startMarketStream(): void {
-  if (socket && socket.readyState <= WebSocket.OPEN) return;
-  connect();
+  if (unsub) return;
+  startEngine();
+  useMarket.getState().setConnected(true);
+  useMarket.getState().applySnapshot(engine.snapshot());
+  unsub = engine.onTick((snap) => useMarket.getState().applyTick(snap));
+  alertTimer = setInterval(() => {
+    for (const a of evaluateAlerts()) {
+      const ev = a as unknown as AlertEvent;
+      alertListeners.forEach((l) => l(ev));
+    }
+  }, 2000);
 }
 
 export function stopMarketStream(): void {
-  manualClose = true;
-  if (reconnectTimer) { clearTimeout(reconnectTimer); reconnectTimer = null; }
-  socket?.close();
-  socket = null;
+  unsub?.(); unsub = null;
+  if (alertTimer) { clearInterval(alertTimer); alertTimer = null; }
+  useMarket.getState().setConnected(false);
 }
 
-/** Reconnect with the current token (e.g. right after login). */
 export function reconnectStream(): void {
   stopMarketStream();
-  connect();
+  startMarketStream();
 }
 
 export function onAlert(fn: (a: AlertEvent) => void): () => void {

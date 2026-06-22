@@ -20,7 +20,7 @@ async function main() {
   const coins = await prisma.coin.findMany();
   if (coins.length === 0) console.warn('No coins — run `npx prisma db seed` first.');
 
-  const engine = new MarketEngine(redis);
+  const engine = new MarketEngine(redis ?? undefined);
   engine.load(coins);
   engine.start(1000);
 

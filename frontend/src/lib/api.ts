@@ -1,45 +1,21 @@
-import { API_BASE } from "./config";
-import { clearAuth, getAccessToken, getRefreshToken, saveAuth } from "./auth-tokens";
-import type { AuthResult } from "./types";
+import { localApi } from "./sim/local";
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) { super(message); }
 }
 
-async function tryRefresh(): Promise<boolean> {
-  const refreshToken = getRefreshToken();
-  if (!refreshToken) return false;
-  const res = await fetch(`${API_BASE}/api/auth/refresh`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ refreshToken }),
-  });
-  if (!res.ok) { clearAuth(); return false; }
-  const data = (await res.json()) as AuthResult;
-  saveAuth(data.accessToken, data.refreshToken, data.user);
-  return true;
-}
-
+/**
+ * Static demo: instead of hitting a network API, route to the in-browser backend.
+ * Keeps the same signature so queries/stores/auth are unchanged.
+ */
 export async function apiFetch<T>(path: string, opts: RequestInit = {}): Promise<T> {
-  const run = (token: string | null) =>
-    fetch(`${API_BASE}${path}`, {
-      ...opts,
-      headers: {
-        "Content-Type": "application/json",
-        ...opts.headers,
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      },
-    });
-
-  let res = await run(getAccessToken());
-  if (res.status === 401 && !path.includes("/auth/") && (await tryRefresh())) {
-    res = await run(getAccessToken());
+  const method = (opts.method ?? "GET").toUpperCase();
+  let body: unknown;
+  if (opts.body) { try { body = JSON.parse(opts.body as string); } catch { body = undefined; } }
+  try {
+    return await localApi<T>(method, path, body);
+  } catch (e) {
+    const err = e as { status?: number; message?: string };
+    throw new ApiError(err.status ?? 500, err.message ?? "Request failed");
   }
-
-  if (!res.ok) {
-    const body = (await res.json().catch(() => ({}))) as { message?: string };
-    throw new ApiError(res.status, body.message ?? `Request failed (${res.status})`);
-  }
-  if (res.status === 204) return undefined as T;
-  return res.json() as Promise<T>;
 }
