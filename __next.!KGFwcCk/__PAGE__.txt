@@ -1,0 +1,9 @@
+1:"$Sreact.fragment"
+2:I[47257,["/CryptoVault/_next/static/chunks/0qm0nbuk4n2v8.js","/CryptoVault/_next/static/chunks/14mrh2-p_w84d.js"],"ClientPageRoot"]
+3:I[30851,["/CryptoVault/_next/static/chunks/0qm0nbuk4n2v8.js","/CryptoVault/_next/static/chunks/14mrh2-p_w84d.js","/CryptoVault/_next/static/chunks/2sywe3ovmijmm.js","/CryptoVault/_next/static/chunks/360hv6a2ahbvx.js"],"default"]
+6:I[97367,["/CryptoVault/_next/static/chunks/0qm0nbuk4n2v8.js","/CryptoVault/_next/static/chunks/14mrh2-p_w84d.js"],"OutletBoundary"]
+7:"$Sreact.suspense"
+0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@4","$@5"]}}],[["$","script","script-0",{"src":"/CryptoVault/_next/static/chunks/360hv6a2ahbvx.js","async":true}]],["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"kDIM085_vwFdjKdFrK9ke"}
+4:{}
+5:"$0:rsc:props:children:0:props:serverProvidedParams:params"
+8:null
