@@ -54,7 +54,7 @@ export function HelpPanel() {
             <p className="mono text-xs text-void-300 mt-1.5">trader@cryptovault.app · Trade123!</p>
           </section>
 
-          <Link href="/about" onClick={demo.closeHelp} className="flex items-center gap-2 text-sm font-semibold text-neon-400 hover:opacity-80 transition-opacity">
+          <Link prefetch={false} href="/about" onClick={demo.closeHelp} className="flex items-center gap-2 text-sm font-semibold text-neon-400 hover:opacity-80 transition-opacity">
             <Compass className="w-4 h-4" />{t("demo.about")}<ChevronRight className="w-4 h-4 ml-auto" />
           </Link>
         </div>

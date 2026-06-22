@@ -28,7 +28,7 @@ export default function CoinDetail() {
 
   return (
     <div>
-      <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-void-300 hover:text-white transition-colors mb-4">
+      <Link prefetch={false} href="/" className="inline-flex items-center gap-1.5 text-sm text-void-300 hover:text-white transition-colors mb-4">
         <ChevronLeft className="w-4 h-4" />{t("nav.markets")}
       </Link>
 

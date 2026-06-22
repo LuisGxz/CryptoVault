@@ -53,7 +53,7 @@ export default function PortfolioPage() {
         <div className="rounded-xl border border-void-700 bg-void-900 p-12 text-center">
           <p className="text-white font-semibold">{t("portfolio.empty")}</p>
           <p className="text-sm text-void-400 mt-1">{t("portfolio.emptyHint")}</p>
-          <Link href="/" className="inline-block mt-4 rounded-lg bg-neon-400 text-void-950 text-sm font-bold px-5 py-2.5">{t("nav.markets")}</Link>
+          <Link prefetch={false} href="/" className="inline-block mt-4 rounded-lg bg-neon-400 text-void-950 text-sm font-bold px-5 py-2.5">{t("nav.markets")}</Link>
         </div>
       ) : (
         <div className="grid lg:grid-cols-3 gap-5">
@@ -64,7 +64,7 @@ export default function PortfolioPage() {
             <p className="mono text-sm mt-2"><span className={upDown(live.todayChange)}>{live.todayChange >= 0 ? "+" : ""}{fmtUsd(live.todayChange)} ({fmtPct(todayPct)})</span> <span className="text-void-300">{t("portfolio.today")}</span></p>
             <div className="grid grid-cols-2 gap-2 mt-6">
               <button onClick={() => setTradeSymbol(live.best?.coinSymbol ?? "BTC")} className="rounded-lg bg-neon-400 text-void-950 font-bold text-sm py-3 hover:opacity-90 transition-opacity">{t("trade.buy")}</button>
-              <Link href="/" className="rounded-lg border border-void-600 font-bold text-sm py-3 text-center hover:border-void-400 transition-colors">{t("nav.markets")}</Link>
+              <Link prefetch={false} href="/" className="rounded-lg border border-void-600 font-bold text-sm py-3 text-center hover:border-void-400 transition-colors">{t("nav.markets")}</Link>
             </div>
             <dl className="mt-6 space-y-2 text-xs mono text-void-300 border-t border-void-700 pt-4">
               <div className="flex justify-between"><dt>{t("portfolio.costBasis")}</dt><dd className="text-void-100">{fmtUsd(live.costBasis)}</dd></div>

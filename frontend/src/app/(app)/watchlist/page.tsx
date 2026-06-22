@@ -33,13 +33,13 @@ export default function WatchlistPage() {
             <Star className="w-8 h-8 mx-auto text-void-500" />
             <p className="text-white font-semibold mt-3">{t("watchlist.empty")}</p>
             <p className="text-sm text-void-400 mt-1">{t("watchlist.emptyHint")}</p>
-            <Link href="/" className="inline-block mt-4 rounded-lg bg-neon-400 text-void-950 text-sm font-bold px-5 py-2.5">{t("nav.markets")}</Link>
+            <Link prefetch={false} href="/" className="inline-block mt-4 rounded-lg bg-neon-400 text-void-950 text-sm font-bold px-5 py-2.5">{t("nav.markets")}</Link>
           </div>
         ) : (
           <div className="rounded-xl border border-void-700 divide-y divide-void-700">
             {coins.map((c) => (
               <div key={c.symbol} className="flex items-center gap-3 px-4 py-3.5 hover:bg-void-800/60 transition-colors">
-                <Link href={`/coin/${c.symbol}`} className="flex items-center gap-3 flex-1 min-w-0">
+                <Link prefetch={false} href={`/coin/${c.symbol}`} className="flex items-center gap-3 flex-1 min-w-0">
                   <span className="w-8 h-8 rounded-full grid place-items-center text-xs font-bold text-void-950 shrink-0" style={{ background: c.color }}>{c.icon}</span>
                   <div className="min-w-0">
                     <p className="font-semibold text-white text-sm">{c.name}</p>

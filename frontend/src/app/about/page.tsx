@@ -34,7 +34,7 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-void-950 text-void-100">
       <header className="flex items-center justify-between px-6 h-14 border-b border-void-700 bg-void-950/90 backdrop-blur sticky top-0 z-10">
-        <Link href="/" className="flex items-center gap-2.5">
+        <Link prefetch={false} href="/" className="flex items-center gap-2.5">
           <span className="w-7 h-7 rounded-lg bg-neon-400 grid place-items-center"><Vault className="w-4 h-4 text-void-950" /></span>
           <span className="font-semibold text-white">CryptoVault</span>
         </Link>
@@ -42,7 +42,7 @@ export default function AboutPage() {
       </header>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
-        <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-void-300 hover:text-white transition-colors mb-6"><ChevronLeft className="w-4 h-4" />{t("nav.markets")}</Link>
+        <Link prefetch={false} href="/" className="inline-flex items-center gap-1.5 text-sm text-void-300 hover:text-white transition-colors mb-6"><ChevronLeft className="w-4 h-4" />{t("nav.markets")}</Link>
 
         <div className="flex items-center gap-3 mb-4">
           <span className="w-11 h-11 rounded-2xl bg-neon-400 grid place-items-center"><Vault className="w-6 h-6 text-void-950" /></span>

@@ -46,14 +46,14 @@ export function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-void-950">
       <header className="sticky top-0 z-40 flex items-center gap-3 px-4 sm:px-6 h-14 bg-void-950/90 backdrop-blur border-b border-void-700">
-        <Link href="/" className="flex items-center gap-2.5 shrink-0">
+        <Link prefetch={false} href="/" className="flex items-center gap-2.5 shrink-0">
           <span className="w-7 h-7 rounded-lg bg-neon-400 grid place-items-center"><Vault className="w-4 h-4 text-void-950" /></span>
           <span className="font-semibold text-white hidden sm:block">CryptoVault</span>
         </Link>
 
         <nav className="flex items-center gap-1 ml-2 sm:ml-4 text-sm font-semibold">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} data-tour={n.tour}
+            <Link key={n.href} prefetch={false} href={n.href} data-tour={n.tour}
               className={`h-9 px-3 rounded-lg flex items-center gap-2 transition-colors ${
                 isActive(n.href) ? "bg-void-800 text-white" : "text-void-300 hover:text-white hover:bg-void-800"
               }`}>
